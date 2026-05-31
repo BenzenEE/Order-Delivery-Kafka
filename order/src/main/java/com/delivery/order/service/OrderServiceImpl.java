@@ -31,23 +31,18 @@ public class OrderServiceImpl implements OrderService{
     @Override
     public OrderResponseDTO storeOrder(OrderRequestDTO order) {
         try {
+            // Checking the order is in Draft stage or not
+            String orderStatus = order.getStatus()
+                    .equalsIgnoreCase(OrderConstant.CREATED.getStatus())
+                    ? OrderConstant.CREATED.getStatus()
+                    : OrderConstant.DRAFT.getStatus();
+
             Order orderEntity = modelMapper.map(order, Order.class);
-            orderEntity.setStatus(OrderConstant.CREATED.getStatus());
+            orderEntity.setStatus(orderStatus);
             orderEntity.setCreatedAt(java.time.LocalDateTime.now());
+
+            // Saving the order
             Order savedOrder = orderRepository.save(orderEntity);
-
-            /*  emitting event */
-            OrderCreatedEvent event = new OrderCreatedEvent(
-                    savedOrder.getId(),
-                    savedOrder.getCustomerName(),
-                    savedOrder.getRestaurantName(),
-                    savedOrder.getItemName(),
-                    savedOrder.getQuantity(),
-                    savedOrder.getPrice(),
-                    savedOrder.getStatus()
-            );
-
-            orderProducer.sendOrderCreatedEvent(event);
 
             return modelMapper.map(savedOrder, OrderResponseDTO.class);
         }catch(Exception exception){

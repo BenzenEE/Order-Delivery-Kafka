@@ -2,7 +2,6 @@ package com.delivery.order.controller;
 
 import com.delivery.order.dto.OrderRequestDTO;
 import com.delivery.order.dto.OrderResponseDTO;
-import com.delivery.order.model.Order;
 import com.delivery.order.service.OrderService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -26,4 +26,7 @@ public class OrderRequestDTO {
     @NotNull
     @DecimalMin("0.0")
     private BigDecimal price;
+
+    @NotNull
+    private String Status;
 }

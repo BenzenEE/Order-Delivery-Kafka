@@ -9,8 +9,10 @@ public enum OrderConstant {
     PREPARING("Preparing"),
     PAYMENT_PENDING("Payment Pending"),
     PAYMENT_COMPLETED("Payment Completed"),
+    PAYMENT_FAILED("Payment Failed"),
     OUT_FOR_DELIVERY("Out for Delivery"),
     DELIVERED("Delivered"),
+    DRAFT("Draft"),
     CANCELLED("Cancelled");
 
     private final String status;
