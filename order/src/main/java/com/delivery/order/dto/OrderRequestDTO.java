@@ -29,4 +29,6 @@ public class OrderRequestDTO {
 
     @NotNull
     private String Status;
+    @NotNull
+    private String deliveryAddress;
 }

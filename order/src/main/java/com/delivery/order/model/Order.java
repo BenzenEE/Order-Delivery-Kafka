@@ -27,6 +27,8 @@ public class Order {
     private Integer quantity;
     @Column(nullable = false)
     private BigDecimal price;
+    @Column(nullable = false)
+    private String deliveryAddress;
     private String status;
     private LocalDateTime createdAt;
 }

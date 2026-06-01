@@ -2,7 +2,7 @@ package com.delivery.restaurant.consumer;
 
 import com.delivery.restaurant.constant.RestaurantStatus;
 import com.delivery.restaurant.dto.OrderCreatedEvent;
-import com.delivery.restaurant.dto.RestaurantDecisionEvent;
+import com.delivery.restaurant.dto.RestaurantEvent;
 import com.delivery.restaurant.entity.Restaurant;
 import com.delivery.restaurant.producer.RestaurantProducer;
 import com.delivery.restaurant.repository.RestaurantRepository;
@@ -42,17 +42,19 @@ public class OrderConsumer {
 
         restaurantRepository.save(restaurant);
 
-        RestaurantDecisionEvent restaurantDecisionEvent = new RestaurantDecisionEvent(
+        RestaurantEvent restaurantEvent = new RestaurantEvent(
                 orderCreatedEvent.getOrderId(),
                 orderCreatedEvent.getRestaurantName(),
-                restaurantStatus.getStatus(),
+                RestaurantStatus.READY.getStatus(),
+                orderCreatedEvent.getCustomerName(),
+                orderCreatedEvent.getDeliveryAddress(),
                 LocalDateTime.now()
         );
 
         if (isAccepted){
-            restaurantProducer.decisionConfirmed(restaurantDecisionEvent);
+            restaurantProducer.decisionConfirmed(restaurantEvent);
         }else{
-            restaurantProducer.decisionRejected(restaurantDecisionEvent);
+            restaurantProducer.decisionRejected(restaurantEvent);
         }
         logger.info(
                 "Restaurant decision for order {} : {}",

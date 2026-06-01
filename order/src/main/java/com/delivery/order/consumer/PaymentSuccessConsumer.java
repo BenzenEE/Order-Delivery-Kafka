@@ -35,7 +35,8 @@ public class PaymentSuccessConsumer {
                 storedOrder.getItemName(),
                 storedOrder.getQuantity(),
                 storedOrder.getPrice(),
-                storedOrder.getStatus()
+                storedOrder.getStatus(),
+                storedOrder.getDeliveryAddress()
             );
         orderProducer.sendOrderCreatedEvent(event);
     }

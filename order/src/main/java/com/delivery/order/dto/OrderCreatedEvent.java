@@ -17,4 +17,5 @@ public class OrderCreatedEvent {
     private Integer quantity;
     private BigDecimal price;
     private String status;
+    private String deliveryAddress;
 }
